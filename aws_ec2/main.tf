@@ -7,6 +7,12 @@ terraform {
       version = "6.75.0"
     }
   }
+  backend "s3" {
+        bucket = "alok-s3-bucket-yt-e6c3993ca00d83d3"
+        key = "aws-ec2/backend.tfstate"
+        region = "us-east-1"
+
+    }
 }
 
 provider "aws" {

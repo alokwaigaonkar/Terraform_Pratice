@@ -11,6 +11,12 @@ terraform {
     }
 
   }
+   backend "s3" {
+        bucket = "alok-s3-bucket-yt-e6c3993ca00d83d3"
+        key = "aws-s3/backend.tfstate"
+        region = "us-east-1"
+
+    }
 }
 
 provider "aws" {
