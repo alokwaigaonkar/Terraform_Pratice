@@ -1,0 +1,7 @@
+# keys
+.env
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
