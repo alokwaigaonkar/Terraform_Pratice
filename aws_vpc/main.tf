@@ -1,0 +1,76 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "6.75.0"
+    }
+
+    random = {
+      source  = "hashicorp/random"
+      version = "3.9.1"
+    }
+
+  }
+   backend "s3" {
+        bucket = "alok-s3-bucket-yt-e6c3993ca00d83d3"
+        key = "aws-vpc/backend.tfstate"
+        region = "us-east-1"
+
+    }
+}
+
+resource "random_id" "vpc_id" {
+  byte_length = 8
+}
+
+#VPC
+
+resource "aws_vpc" "demo_vpc" {
+  cidr_block = "10.0.0.0/16"
+  tags = {
+    Name        = "alok-vpc-yt-${random_id.vpc_id.hex}"
+  }
+}
+#Private Subnet
+resource "aws_subnet" "private_subnet" {
+  vpc_id            = aws_vpc.demo_vpc.id
+  cidr_block        = "10.0.1.0/24"
+  availability_zone = "us-east-1a"
+  tags = {
+    Name        = "alok-private-subnet-yt-${random_id.vpc_id.hex}"
+  }
+}
+#Public Subnet
+resource "aws_subnet" "public_subnet" {
+  vpc_id            = aws_vpc.demo_vpc.id
+  cidr_block        = "10.0.2.0/24"
+  availability_zone = "us-east-1a"
+  tags = {
+    Name        = "alok-public-subnet-yt-${random_id.vpc_id.hex}"
+  }
+}
+
+#Internet Gateway
+resource "aws_internet_gateway" "alok-internet-gateway" {
+  vpc_id = aws_vpc.demo_vpc.id
+  tags = {
+    Name        = "alok-internet-gateway-yt-${random_id.vpc_id.hex}"
+  }
+}
+
+#Routing Table
+resource "aws_route_table" "alok-route-table" {
+  vpc_id = aws_vpc.demo_vpc.id
+  tags = {
+    Name        = "alok-route-table-yt-${random_id.vpc_id.hex}"
+  }
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.alok-internet-gateway.id
+  }
+}
+#Routing Table Association
+resource "aws_route_table_association" "public" {
+  route_table_id = aws_route_table.alok-route-table.id
+  subnet_id = aws_subnet.public_subnet.id
+}
