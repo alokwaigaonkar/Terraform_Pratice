@@ -12,9 +12,9 @@ terraform {
 
   }
    backend "s3" {
-        bucket = "alok-s3-bucket-yt-e6c3993ca00d83d3"
+        bucket = "my-tf-test-bucket-ca15a1355701da30"
         key = "aws-vpc/backend.tfstate"
-        region = "us-east-1"
+        region = "ap-south-1"
 
     }
 }
@@ -35,7 +35,7 @@ resource "aws_vpc" "demo_vpc" {
 resource "aws_subnet" "private_subnet" {
   vpc_id            = aws_vpc.demo_vpc.id
   cidr_block        = "10.0.1.0/24"
-  availability_zone = "us-east-1a"
+  availability_zone = "ap-south-1a"
   tags = {
     Name        = "alok-private-subnet-yt-${random_id.vpc_id.hex}"
   }
@@ -44,7 +44,7 @@ resource "aws_subnet" "private_subnet" {
 resource "aws_subnet" "public_subnet" {
   vpc_id            = aws_vpc.demo_vpc.id
   cidr_block        = "10.0.2.0/24"
-  availability_zone = "us-east-1a"
+  availability_zone = "ap-south-1a"
   tags = {
     Name        = "alok-public-subnet-yt-${random_id.vpc_id.hex}"
   }

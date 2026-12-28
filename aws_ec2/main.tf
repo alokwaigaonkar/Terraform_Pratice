@@ -8,16 +8,15 @@ terraform {
     }
   }
   backend "s3" {
-        bucket = "alok-s3-bucket-yt-e6c3993ca00d83d3"
+        bucket = "my-tf-test-bucket-ca15a1355701da30"
         key = "aws-ec2/backend.tfstate"
-        region = "us-east-1"
+        region = "ap-south-1"
 
     }
 }
 
 provider "aws" {
   # Configuration options
-  region = var.region
 }
 
 resource "aws_instance" "my_instance" {
@@ -30,4 +29,7 @@ resource "aws_instance" "my_instance" {
     }
 }
 
-
+data "aws_ami" "name" {
+  most_recent = true
+  owners = [ "amazon" ]
+}
