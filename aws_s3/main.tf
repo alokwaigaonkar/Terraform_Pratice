@@ -22,7 +22,7 @@ resource "random_bytes" "random_id" {
 
 resource "aws_s3_bucket" "example" {
   bucket = "my-tf-test-bucket-${random_bytes.random_id.hex}"
-
+  force_destroy = true
   tags = {
     Name        = "alok-devops-bucket"
   }

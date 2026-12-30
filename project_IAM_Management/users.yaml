@@ -1,0 +1,7 @@
+users :
+  - username : raju
+    role : [ReadOnlyAccess]
+  - username : sham
+    role : [IAMUserChangePassword]
+  - username : babu
+    role : [AmazonEC2FullAccess,AmazonS3FullAccess,AmazonEKSClusterPolicy]
